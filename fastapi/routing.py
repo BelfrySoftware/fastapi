@@ -790,9 +790,7 @@ class APIWebSocketRoute(routing.WebSocketRoute):
                 get_parameterless_sub_dependant(depends=depends, path=self.path_format),
             )
         flat_dependant = get_flat_dependant(self.dependant)
-        self._embed_body_fields = _should_embed_body_fields(
-            flat_dependant.body_params
-        )
+        self._embed_body_fields = _should_embed_body_fields(flat_dependant.body_params)
         self.app = websocket_session(
             get_websocket_app(
                 dependant=self.dependant,
@@ -955,9 +953,7 @@ class APIRoute(routing.Route):
                 get_parameterless_sub_dependant(depends=depends, path=self.path_format),
             )
         flat_dependant = get_flat_dependant(self.dependant)
-        self._embed_body_fields = _should_embed_body_fields(
-            flat_dependant.body_params
-        )
+        self._embed_body_fields = _should_embed_body_fields(flat_dependant.body_params)
         self.body_field = get_body_field(
             flat_dependant=flat_dependant,
             name=self.unique_id,
